@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zhimaev.github.io/fotriva-site/sitemap.xml
