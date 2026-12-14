@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FOTRIVA — веб-версия</title>
+  <meta name="description" content="FOTRIVA в браузере: съёмки, клиенты, оплаты и налоги. Работает на iPhone и Android, данные хранятся на устройстве.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FOTRIVA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/app.css?v=10">
+  <style>
+    html, body { height: 100%; }
+    body.app-standalone {
+      margin: 0;
+      background: var(--paper);
+      overscroll-behavior: none;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.app-standalone #fotriva-app { position: fixed; inset: 0; }
+    body.app-standalone .app-stage { width: 100%; height: 100%; margin: 0; }
+    body.app-standalone .app-device {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      padding: 0; border-radius: 0;
+      background: var(--paper);
+      box-shadow: none;
+      transform: none;
+    }
+    body.app-standalone .app-screen { border-radius: 0; height: 100%; }
+    body.app-standalone .app-status { display: none; }
+    body.app-standalone .app-toolbar { padding-top: calc(6px + env(safe-area-inset-top)); }
+    body.app-standalone .app-nav { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    body.app-standalone .app-body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+    body.app-standalone input,
+    body.app-standalone textarea,
+    body.app-standalone select { font-size: 16px; }
+
+    /* На планшете и в окне браузера держим ширину телефона: карточки
+       приложения рассчитаны на 360-430 dp. */
+    @media (min-width: 560px) {
+      body.app-standalone .app-device {
+        left: 50%; right: auto;
+        width: 430px;
+        transform: translateX(-50%);
+        box-shadow: 0 24px 60px rgba(0,0,0,.35);
+      }
+      body.app-standalone #fotriva-app { background: var(--paper); }
+    }
+
+    #fw-hint {
+      position: fixed;
+      left: 12px; right: 12px;
+      top: calc(env(safe-area-inset-top) + 10px);
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 10px 10px 14px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: var(--paper);
+      font: 500 13px/1.35 Onest, system-ui, -apple-system, "Segoe UI", sans-serif;
+      box-shadow: 0 12px 30px rgba(0,0,0,.28);
+    }
+    #fw-hint[hidden] { display: none; }
+    #fw-hint .fw-hint-text { flex: 1 1 auto; }
+    #fw-hint .fw-hint-act,
+    #fw-hint .fw-hint-x {
+      flex: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+    #fw-hint .fw-hint-act {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--accent, #C96442);
+      color: #fff;
+      font-weight: 600;
+    }
+    #fw-hint .fw-hint-x {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      opacity: .7;
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="app-standalone">
+  <div id="fotriva-app" aria-label="Приложение FOTRIVA"></div>
+
+  <div id="fw-hint" hidden role="status">
+    <span class="fw-hint-text"></span>
+    <button type="button" class="fw-hint-act" hidden></button>
+    <button type="button" class="fw-hint-x" aria-label="Скрыть подсказку">&times;</button>
+  </div>
+
+  <script src="assets/app-icons.js?v=9"></script>
+  <script src="assets/web-policy.js?v=2"></script>
+  <script src="assets/license.js?v=1"></script>
+  <script src="assets/licenses.js?v=1"></script>
+  <script src="assets/app.js?v=10"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* Офлайн-режим: оболочка страницы кэшируется service worker. */
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { /* http без https — просто без офлайна */ });
+        });
+      }
+
+      var hint = document.getElementById('fw-hint');
+      var textEl = hint.querySelector('.fw-hint-text');
+      var actEl = hint.querySelector('.fw-hint-act');
+      var closeEl = hint.querySelector('.fw-hint-x');
+      var STORE = 'fotriva-web-hint-v1';
+      var standalone = false;
+      try {
+        standalone = window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true;
+      } catch (e) { standalone = false; }
+      if (standalone) return;
+
+      var dismissed = false;
+      try { dismissed = localStorage.getItem(STORE) === '1'; } catch (e) { dismissed = false; }
+      if (dismissed) return;
+
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      var hideTimer = null;
+
+      function hide() {
+        clearTimeout(hideTimer);
+        hint.hidden = true;
+      }
+
+      function remember() {
+        try { localStorage.setItem(STORE, '1'); } catch (e) { /* приватный режим */ }
+      }
+
+      function show(message, actionLabel, onAction) {
+        textEl.textContent = message;
+        if (actionLabel && onAction) {
+          actEl.textContent = actionLabel;
+          actEl.hidden = false;
+          actEl.onclick = function () { clearTimeout(hideTimer); onAction(); };
+        } else {
+          actEl.hidden = true;
+          actEl.onclick = null;
+        }
+        hint.hidden = false;
+        /* подсказка не должна закрывать экран: через 15 секунд убираем */
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(hide, 15000);
+      }
+
+      closeEl.addEventListener('click', function () { remember(); hide(); });
+
+      var deferred = null;
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        deferred = event;
+        show('Поставить FOTRIVA на главный экран — запуск в полный экран без браузера.', 'Установить', function () {
+          if (!deferred) return;
+          deferred.prompt();
+          deferred = null;
+          remember();
+          hide();
+        });
+      });
+
+      window.addEventListener('appinstalled', function () { remember(); hide(); });
+
+      if (isIOS) {
+        show('Чтобы открыть как приложение: «Поделиться» → «На экран «Домой»». Так FOTRIVA запустится без адресной строки и будет работать офлайн.', null, null);
+      }
+    })();
+  </script>
+</body>
+</html>

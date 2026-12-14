@@ -1,0 +1,8 @@
+{
+  "versionName": "1.2.3",
+  "versionCode": 42,
+  "apkUrl": "https://zhimaev.github.io/fotriva-site/downloads/FOTRIVA-1.2.3.apk",
+  "sha256": "2362afd3a376a754ddc7a946b75e0e7ab4339d1dfb2c7988eea5b7195b6b9e56",
+  "sizeBytes": 4080551,
+  "notes": "Отозванный ключ Pro снимает Pro сразу, а не после открытия экрана Pro. Карточка о финансах проекта больше не обещает запрет на сохранение. Импорт фото больше 5 МБ объясняет причину отказа."
+}

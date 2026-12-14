@@ -1,0 +1,114 @@
+{
+  "current": "1.2.3",
+  "updated": "2026-12-14",
+  "versions": [
+    {
+      "version": "1.2.3",
+      "file": "downloads/FOTRIVA-1.2.3.apk",
+      "sizeBytes": 4080551,
+      "sha256": "2362afd3a376a754ddc7a946b75e0e7ab4339d1dfb2c7988eea5b7195b6b9e56",
+      "date": "2026-12-14",
+      "current": true,
+      "notes": "Отозванный ключ Pro снимает Pro сразу, а не после открытия экрана Pro. Карточка о финансах проекта больше не обещает запрет на сохранение. Импорт фото больше 5 МБ объясняет причину отказа."
+    },
+    {
+      "version": "1.2.2",
+      "file": "downloads/FOTRIVA-1.2.2.apk",
+      "sizeBytes": 4080287,
+      "sha256": "4820cd575b33a5299fe16e0ac3bdfa799d1d1d9043757e9c5f86b3beb459b537",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.25",
+      "file": "downloads/FOTRIVA-1.1.25.apk",
+      "sizeBytes": 4054315,
+      "sha256": "d23f0b4f42e8d38c651b7cdf2df3a3b40fbb55c27b33062d88cf5d61c2702a68",
+      "date": "2026-12-11",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.24",
+      "file": "downloads/FOTRIVA-1.1.24.apk",
+      "sizeBytes": 3985423,
+      "sha256": "67f198b103a0a3f34fdea76f16b73c428582194680a828cbf168d88c0dfcba5b",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.23",
+      "file": "downloads/FOTRIVA-1.1.23.apk",
+      "sizeBytes": 3977771,
+      "sha256": "38155259a5dd7b8d2a5415875bda54ebeb58af1b22546712147e9b52a4c6a6c4",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.22",
+      "file": "downloads/FOTRIVA-1.1.22.apk",
+      "sizeBytes": 3970011,
+      "sha256": "dd33e2d62f17bd7d6f3fa0f46715e31824ec7604ca4a7fde03c13afd668e9a42",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.21",
+      "file": "downloads/FOTRIVA-1.1.21.apk",
+      "sizeBytes": 3963911,
+      "sha256": "a78ed03d626ed1c2c404bb339f654a931ee0125e0865212012a1a95479884a2b",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.19",
+      "file": "downloads/FOTRIVA-1.1.19.apk",
+      "sizeBytes": 3883024,
+      "sha256": "69fc52eb5f8a474a4f7376d1d758f4f0f8bfd118e81ba54291fc6e36e616c90d",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.17",
+      "file": "downloads/FOTRIVA-1.1.17.apk",
+      "sizeBytes": 3842016,
+      "sha256": "a90fc3dec663ffaa178ed1961b628357d56e93bd01ab99f4ed4934496b0758ea",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.16",
+      "file": "downloads/FOTRIVA-1.1.16.apk",
+      "sizeBytes": 3842072,
+      "sha256": "60033d662689a231d683dd5c38ccbdc1833fef003f04b090a22395069696524f",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.14",
+      "file": "downloads/FOTRIVA-1.1.14.apk",
+      "sizeBytes": 3814448,
+      "sha256": "2cd3807b955e25166b7cbc5e3686e20580d3f011cfa2d11e74424f069b225989",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    },
+    {
+      "version": "1.1.13",
+      "file": "downloads/FOTRIVA-1.1.13.apk",
+      "sizeBytes": 3805748,
+      "sha256": "d1fccf76dbb0988c87bdb5cfb37543d02271001a50d89e3883710942cf4aa617",
+      "date": "2026-12-14",
+      "current": false,
+      "notes": ""
+    }
+  ]
+}
